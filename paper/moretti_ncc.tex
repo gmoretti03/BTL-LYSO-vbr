@@ -1,0 +1,358 @@
+% Build: conda run -n vulcanus tectonic moretti_ncc.tex
+% cimento.cls is the official class of the journal (from the cimento.zip of the SIF).
+\documentclass{cimento}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+
+% To be confirmed with the CMS Collaboration before the submission:
+%\setcopyright{CERN on behalf of the CMS Collaboration}
+
+\newcommand{\Vbr}{V_\mathrm{BR}}
+\newcommand{\VbrIV}{V_\mathrm{BR}^\mathrm{IV}}
+\newcommand{\VbrOV}{V_\mathrm{BR}^\mathrm{OV}}
+\newcommand{\Vov}{V_\mathrm{OV}}
+\newcommand{\dVbr}{\Delta V_\mathrm{BR}}
+\newcommand{\Lu}{$^{176}$Lu}
+
+\title{Exploiting the intrinsic radioactivity of LYSO crystals\\
+  for the measurement of the SiPM breakdown voltage\\
+  for the BTL detector}
+% Running title, 70 characters at most (the full title is longer)
+\shorttitle{LYSO intrinsic radioactivity for the SiPM breakdown voltage}
+\author{G.~Moretti, on behalf of the CMS Collaboration}
+% Single author: no \from, and an empty label in \inst (otherwise the label is printed)
+\instlist{\inst{} INFN, Sezione di Milano-Bicocca and Universit\`a degli
+  Studi di Milano-Bicocca - Milano, Italy}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The Barrel Timing Layer (BTL) of the CMS MIP Timing Detector is based on LYSO:Ce crystal
+bars read out at both ends by silicon photomultipliers (SiPMs). A key parameter of each SiPM
+array is the breakdown voltage, usually measured from the current--voltage curve of the
+sensors under external illumination. No external light source will be available once the BTL
+is installed inside CMS. In this work the intrinsic radioactivity of the LYSO crystals, and
+in particular the 307~keV peak of lutetium, is exploited to measure the breakdown voltage
+without external light, using only the detector itself. The position of the peak is measured
+as a function of the over-voltage and fitted with a model of the SiPM response. The method
+was tested on one readout unit of an assembled BTL tray and compared with the
+current--voltage method. On 22 sensor modules the two estimates are strongly correlated,
+with a coefficient of 0.96: they differ by a common offset of 0.47~V (1.24\%), with a
+module-to-module spread of 0.18\%. The method is non-invasive and can be used during the
+installation of the BTL and in the first phase of its operation.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+In 2030 the Large Hadron Collider will enter its high-luminosity phase (HL-LHC), in which up
+to 200 proton--proton interactions are expected in each bunch crossing
+(pileup)~\cite{ref:hllhc}. To mitigate the effect of pileup, the CMS experiment will be
+upgraded with the MIP Timing Detector (MTD), which will assign a precise time measurement to
+each charged particle traversing it~\cite{ref:mtd}. The central part of the MTD, the Barrel
+Timing Layer (BTL), covers the pseudorapidity region $|\eta|<1.48$ and consists of LYSO:Ce
+crystal bars read out at both ends by silicon photomultipliers (SiPMs). Its time resolution
+is expected to degrade from about $30\un{ps}$ at the beginning of operation to about
+$60\un{ps}$ at the end~\cite{ref:addesa24}, mostly because of the radiation damage to the
+SiPMs~\cite{ref:bornheim,ref:garutti}.
+
+The response of a SiPM is determined by the over-voltage, $\Vov=V_\mathrm{bias}-\Vbr$,
+\textit{i.e.}\ the difference between the applied bias voltage and the breakdown voltage. An
+accurate knowledge of $\Vbr$ is therefore essential to set the appropriate operating voltage
+and to guarantee a uniform gain and time resolution across the detector. Moreover, $\Vbr$
+varies with the temperature~\cite{ref:lucchini} and with the radiation
+damage~\cite{ref:musienko}, and its calibration must therefore be repeated whenever
+possible, relying only on the detector itself.
+
+The standard method to determine $\Vbr$ is the study of the current--voltage (IV) curve of
+the SiPMs under external illumination, which in the laboratory is provided by simple LEDs.
+Once the BTL is installed inside CMS, however, the detector will always be in the dark, and
+at the very beginning of the data taking the sensors will not draw enough current to make
+this method effective without light. This limitation motivated the development of a new
+method, which exploits the intrinsic radioactivity of the LYSO crystals and does not require
+any external light. In this paper the method is presented and validated against the IV scan
+on a portion of the final detector.
+
+\section{The BTL sensors}
+\label{sec:btl}
+
+The BTL is subdivided into 72 trays, each composed of six readout units (RUs). One RU
+contains 12 detector modules, and each detector module is made of two sensor
+modules~\cite{ref:mtd}. A sensor module is an array of 16 LYSO:Ce bars, $55\un{mm}$ long,
+$3.12\un{mm}$ wide and $3.75\un{mm}$ thick, with a SiPM coupled to each end of every bar.
+The 16 SiPMs on the same side of the bars form a SiPM array: the two arrays of a sensor
+module are called A and B in the following. In total, one RU consists of 24 sensor modules,
+384 crystal bars and 768 SiPMs. The dimensions of the bars and the SiPMs, produced by
+Hamamatsu Photonics (HPK) with a cell size of $25\un{$\mu$m}$, were optimized for the best
+time resolution~\cite{ref:addesa24,ref:addesa22}. The signals are read out by the TOFHIR2
+ASIC~\cite{ref:tofhir}, which has a branch dedicated to the energy measurement: the
+integrated charge is mapped to 1024 ADC channels, and an adjustable attenuation matches the
+signal to this range.
+
+A particular feature of the LYSO crystals is their intrinsic radioactivity. Natural lutetium
+contains 2.6\% of \Lu, which undergoes $\beta^-$ decay to excited states of $^{176}$Hf,
+followed by the emission of $\gamma$ rays. Both the $\beta$ particles and the $\gamma$ rays
+are detected by the crystals, which therefore show a constant background
+signal~\cite{ref:alva}. In its energy spectrum the peak corresponding to the $307\un{keV}$
+$\gamma$ ray can be identified. It provides an energy reference that is always available,
+without any external source.
+
+A SiPM is an array of avalanche photodiodes operating in Geiger mode,
+\textit{i.e.}\ reverse-biased above the breakdown voltage~\cite{ref:gundacker}. The
+amplitude of its signal depends on the gain and on the photon detection efficiency (PDE).
+Both increase with the over-voltage: the gain approximately linearly, the PDE with a weaker
+dependence. The position of the lutetium peak is thus sensitive to the over-voltage and, if
+the bias voltage is known, to the breakdown voltage.
+
+\section{Breakdown voltage from the IV scan}
+\label{sec:iv}
+
+The reference measurement of the breakdown voltage is the IV scan. The SiPMs of a sensor
+module are uniformly illuminated by an external light source and the current $I$ of each
+array is measured as a function of the bias voltage. The breakdown voltage $\VbrIV$ is
+identified as the point of maximum of the derivative $\drm(\ln I)/\drm V_\mathrm{bias}$,
+which corresponds to the inflection point of the logarithmic response curve, and it is
+extracted with a Gaussian fit. Figure~\ref{fig:iv} shows the result for the two arrays of a
+sensor module.
+
+\begin{figure}
+\includegraphics[width=\textwidth]{fig1}
+\caption{IV scan of the two SiPM arrays of a sensor module. Left: current as a function of
+the bias voltage. Right: logarithmic derivative of the current; the curves are the Gaussian
+fits used to extract the breakdown voltage.}
+\label{fig:iv}
+\end{figure}
+
+This method is widely adopted for the characterization of SiPMs, since it is fast and
+provides a reliable and reproducible estimate of $\Vbr$~\cite{ref:gundacker}. It is
+important to note, however, that the value determined in this way does not correspond
+exactly to the physical onset of the avalanche multiplication: the derivative is computed
+from a current that is already increasing, so that the device is already active when the
+maximum is observed. The breakdown voltage is thus defined up to a global offset, which does
+not affect the validity of the characterization.
+
+The values measured with the IV scan were compared with those provided by the manufacturer
+for the arrays of one RU. A linear fit gives $\VbrIV=1.000\,\Vbr^\mathrm{HPK}+0.003\un{V}$,
+and the RMS of the differences is $0.063\un{V}$. This agreement makes the IV scan a reliable
+reference for the validation of the new method.
+
+\section{Breakdown voltage from the LYSO radioactivity}
+\label{sec:method}
+
+\subsection{Model of the response}
+When the over-voltage is varied (OV scan), the position $E_\mathrm{ADC}$ of the lutetium
+peak in the ADC spectrum follows the relation
+\begin{equation}
+E_\mathrm{ADC}(\Vov)\propto E_\mathrm{dep}\times
+\mathrm{Gain}(\Vov-\dVbr)\times\mathrm{PDE}(\Vov-\dVbr),
+\label{eq:model}
+\end{equation}
+where $E_\mathrm{dep}$ is the energy deposited in the crystal and $\dVbr$ is a free
+parameter that corrects the applied over-voltage: it is the difference between the breakdown
+voltage of the SiPM and the value used to set the bias. The gain and the PDE are not
+theoretical models but experimentally determined functions, measured as a function of the
+over-voltage defined with the IV scan:
+\begin{equation}
+\mathrm{Gain}(x)=7.044\cdot10^{4}+2.895\cdot10^{5}\,x,\quad
+\mathrm{PDE}(x)=0.638\,(1-\mathrm{e}^{-0.651\,x}),
+\label{eq:gainpde}
+\end{equation}
+with $x$ in volts. The gain is not zero at $x=0$, consistently with the conventional
+definition of $\Vbr$ discussed in sect.~\ref{sec:iv}. As the over-voltage increases, the
+peak shifts to higher ADC values, driven by the combined effect of gain and PDE, as shown in
+fig.~\ref{fig:spectra}.
+
+\begin{figure}
+\includegraphics[width=\textwidth]{fig2}
+\caption{Energy spectrum of the LYSO intrinsic radioactivity in one crystal bar, obtained as
+the average of the signals of the two ends, at an over-voltage of $2.5\un{V}$ (left) and
+$2.9\un{V}$ (right). The curves are the Gaussian fits of the $307\un{keV}$ peak and the
+dashed lines mark its position. The vertical scale is truncated at low energy.}
+\label{fig:spectra}
+\end{figure}
+
+\subsection{Extraction of the peak position}
+The spectra were acquired at eight over-voltages, from $2.3\un{V}$ to $3.0\un{V}$ in steps
+of $0.1\un{V}$. The attenuation of the TOFHIR2 was kept fixed, at a value chosen to minimize
+the number of undetected peaks and failed fits.
+
+In the spectrum of a single SiPM the peak is not always clearly visible, because of noise
+and resolution. For this reason the signals of the two ends of each bar are first averaged
+event by event: the average reduces the fluctuations and compensates for the dependence on
+the position along the bar. The $307\un{keV}$ peak is identified as the one at the highest
+energy in the average spectrum, and it is fitted with a Gaussian function in two steps,
+first within $\pm20\%$ of the maximum and then within $\pm0.8\,\sigma$ of the fitted mean.
+The result defines an interval of $\pm1\,\sigma$ around the mean, in which the peak is
+searched for in the individual spectra of the two SiPMs. These are fitted with the same
+procedure.
+
+The statistical uncertainty of the peak position is typically 0.7\%. The reproducibility of
+the measurement was estimated from 37 runs acquired under identical conditions at a fixed
+over-voltage, and it is approximately 2\%.
+
+\subsection{Fit of the over-voltage scan}
+For each SiPM, the peak position as a function of the over-voltage is fitted with
+eq.~(\ref{eq:model}). The only free parameters are $\dVbr$ and a normalization factor.
+Figure~\ref{fig:fit} (left) shows an example, in which $\dVbr=0.55\pm0.03\un{V}$. With the
+attenuation used here the lutetium peak is expected between 100 and 600 ADC channels, and
+the peaks found outside this range are discarded as wrong identifications. The fits that do
+not converge are discarded as well, together with a few fits (8 out of 662) with
+$|\dVbr|>1\un{V}$, attributed to a wrong identification of the peak at one or more
+over-voltages. Including them would change the mean offset given in sect.~\ref{sec:results}
+by less than $0.01\un{V}$.
+
+\begin{figure}
+\includegraphics[width=\textwidth]{fig3}
+\caption{Left: position of the lutetium peak as a function of the over-voltage for one SiPM,
+fitted with eq.~(\ref{eq:model}). The full circle marks the over-voltage at which
+$\Vov=\dVbr$. Right: $\dVbr$ of the SiPMs of the same sensor module. The error bars are the
+uncertainties of the fits; the solid and dashed lines, almost superimposed, are the weighted
+means of arrays A and B.}
+\label{fig:fit}
+\end{figure}
+
+The breakdown voltage of a SiPM array is obtained from the weighted mean of the shifts of
+its 16 SiPMs,
+\begin{equation}
+\VbrOV=\Vbr^\mathrm{HPK}+\langle\dVbr\rangle,
+\label{eq:vbrov}
+\end{equation}
+where $\Vbr^\mathrm{HPK}$ is the nominal value provided by the manufacturer, which was used
+to define the over-voltage. The shifts within an array have a typical standard deviation of
+$0.13\un{V}$ (fig.~\ref{fig:fit}, right). This is larger than the uncertainty of the single
+fits, about $0.03\un{V}$, which includes only the statistical uncertainty of the peak
+positions; the reproducibility of the peak position corresponds to about $0.09\un{V}$. The
+average over the array reduces the effect of these fluctuations. Finally, the two arrays are
+combined in the same way, to obtain one estimate for each sensor module.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Comparison with the IV scan}
+The method was developed on a separate RU, built for testing purposes and not mounted on a
+tray. It was then applied to one of the six RUs of an assembled tray, operated in a cold
+storage chamber maintained at $18\un{$^\circ$C}$. The breakdown voltage of its 24 sensor
+modules was measured with both methods. One detector module was excluded from the
+comparison, because in one of its two sensor modules the peak position stops increasing
+above an over-voltage of about $2.6\un{V}$ and eq.~(\ref{eq:model}) does not describe the
+data. In the remaining 22 sensor modules the fit was accepted for 93\% of the SiPMs, and for
+at least 14 SiPMs out of 16 in each array.
+
+Figure~\ref{fig:comparison} shows the comparison between the two methods. The estimates are
+strongly correlated, with a linear correlation coefficient of 0.96. A fit with the slope
+fixed to one, $\VbrIV=\VbrOV+q$, gives
+\begin{equation}
+q=-0.473\pm0.014\un{V}.
+\label{eq:offset}
+\end{equation}
+The uncertainty is statistical and is evaluated from the dispersion of the 22 points around
+the line, since the uncertainties of the single fits do not include the reproducibility of
+the measurement.
+
+\begin{figure}
+\includegraphics[width=\textwidth]{fig4}
+\caption{Left: breakdown voltage from the IV scan as a function of that from the OV scan,
+for 22 sensor modules of one RU; the line is a fit with slope fixed to one. Right:
+distribution of the difference between the two estimates; the dashed line marks the mean.}
+\label{fig:comparison}
+\end{figure}
+
+To quantify the compatibility of the two methods, the offset $q$ and the standard deviation
+$\sigma=0.067\un{V}$ of the differences are divided by the mean breakdown voltage measured
+with the IV scan, $\langle\VbrIV\rangle=38.25\un{V}$:
+\begin{equation}
+\mathrm{bias}=\frac{q}{\langle\VbrIV\rangle}=(-1.24\pm0.04)\%,\quad
+\mathrm{spread}=\frac{\sigma}{\langle\VbrIV\rangle}=(0.18\pm0.03)\%.
+\label{eq:bias}
+\end{equation}
+The bias is the systematic offset between the two methods: it is small and, for the model
+used here, known with good precision, so that it can be corrected. The spread is the
+point-to-point dispersion around this offset, and it shows that the method is reproducible
+for each sensor module and not only correct on average. Its value in volts, $0.067\un{V}$,
+is similar to the RMS of the differences between the IV scan and the values of the
+manufacturer (sect.~\ref{sec:iv}).
+
+\subsection{Origin of the offset}
+Ideally, if the over-voltage, the gain and the PDE were defined consistently, $\dVbr$ should
+converge to zero. The observed offset therefore indicates a systematic effect. It is common
+to all the sensor modules, which excludes effects related to their position on the RU, such
+as a thermal gradient. In addition, the IV scan used for the comparison agrees on average
+with the values of the manufacturer within about $0.03\un{V}$, so that the offset arises
+from the OV scan and the model used to describe it.
+
+A temperature difference of about $4\un{$^\circ$C}$ between the two scans can account for
+roughly $0.15\un{V}$, assuming the typical shift of the breakdown voltage of
+$37\un{mV/$^\circ$C}$. This is not sufficient to explain the whole offset. The remaining
+shift, of about $0.3\un{V}$, can be related to the function used in the fit.
+Equation~(\ref{eq:model}) is a rigid function, in which only the normalization and the
+horizontal shift are free, while the parameters of eq.~(\ref{eq:gainpde}) are assumed to be
+perfectly known. These parameters come from data taken at relatively high over-voltages:
+their extrapolation towards $\Vov=0$, a region that is not constrained by the data, may
+introduce a non-negligible bias.
+
+To quantify the sensitivity of the model, the parameters of eq.~(\ref{eq:gainpde}) were
+scaled one at a time from 50\% to 150\% of their nominal values, and the fit was repeated
+for one SiPM. All the fits converged, and $\dVbr$ varied from $0.21\un{V}$ to $0.73\un{V}$,
+around a nominal value of $0.53\un{V}$. The size of these variations is comparable with the
+residual offset, which can thus originate from the uncertainties on the parameters.
+Furthermore, the product of gain and PDE does not fully describe the response of a SiPM:
+other effects, such as the excess noise factor, the optical crosstalk or the saturation, may
+alter the shape of the spectrum and contribute to the shift.
+
+Since the two methods are based on different measurement principles, and the breakdown
+voltage from the IV scan is itself defined up to a global offset (sect.~\ref{sec:iv}), an
+exact numerical agreement is not necessarily expected. What matters most is the clear
+correlation between the two estimates, with an offset that is the same for all the sensor
+modules.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+A new method to measure the breakdown voltage of the SiPMs of the BTL was developed. It uses
+the lutetium contained in the crystals as an energy reference that is present in every bar
+of the detector, so that the breakdown voltage can be measured with the standard readout of
+the BTL, without any additional hardware. The validation on an RU of an assembled tray
+showed that, after the correction of a common offset, the results reproduce those of the IV
+scan with a dispersion of less than $0.1\un{V}$.
+
+The two methods are complementary. The LYSO radioactivity can be used during the
+installation of the BTL and in the first phase of its operation, when no external light is
+available and the current drawn by the SiPMs is too low for the IV scan. Later on, the
+radiation damage will make it impossible to collect the spectrum of lutetium, while the
+increased dark current will make the IV scan effective. The new method also has the
+potential to simplify and speed up the validation of the SiPMs on a large scale.
+
+Some aspects can still be improved. The reproducibility of the peak position was measured at
+a single over-voltage, and should be extended to the full scan with a larger data set. A
+more robust algorithm would allow the peak to be identified also in low-contrast spectra.
+Finally, a dedicated measurement of the gain and PDE parameters would help to understand,
+and possibly to remove, the offset with respect to the IV scan.
+
+\acknowledgments
+The author is grateful to F.~De~Guio for the guidance and the continued support throughout
+this work, to T.~Tabarelli~de~Fatis for the valuable insights, and to the colleagues of the
+CMS group of Milano-Bicocca involved in the assembly and test of the BTL.
+
+\begin{thebibliography}{0}
+\bibitem{ref:hllhc} \TITLE{High-Luminosity Large Hadron Collider (HL-LHC): Technical design
+  report}, CERN-2020-010 (2020).
+\bibitem{ref:mtd} \BY{CMS Collaboration} \TITLE{A MIP Timing Detector for the CMS Phase-2
+  Upgrade}, CERN-LHCC-2019-003, CMS-TDR-020 (2019).
+\bibitem{ref:addesa24} \NAME{Addesa F.} \etal, \IN{J. Instrum.}{19}{2024}{P12020}.
+\bibitem{ref:bornheim} \NAME{Bornheim A.} \etal, \IN{J. Instrum.}{18}{2023}{P08020}.
+\bibitem{ref:garutti} \BY{Garutti E. \atque Musienko Yu.}
+  \IN{Nucl. Instrum. Methods A}{926}{2019}{69}.
+\bibitem{ref:lucchini} \BY{Lucchini M., Musienko Y. \atque Heering A.}
+  \IN{Nucl. Instrum. Methods A}{977}{2020}{164300}.
+\bibitem{ref:musienko} \NAME{Musienko Yu.} \etal, \IN{J. Instrum.}{15}{2020}{C09036}.
+\bibitem{ref:addesa22} \NAME{Addesa F.~M.} \etal, \IN{J. Instrum.}{17}{2022}{P08028}.
+\bibitem{ref:tofhir} \NAME{Albuquerque E.} \etal, arXiv:2404.01208 (2024).
+\bibitem{ref:alva} \NAME{Alva-S\'anchez H.} \etal, \IN{Sci. Rep.}{8}{2018}{17310}.
+\bibitem{ref:gundacker} \BY{Gundacker S. \atque Heering A.}
+  \IN{Phys. Med. Biol.}{65}{2020}{17TR01}.
+\end{thebibliography}
+
+\end{document}
